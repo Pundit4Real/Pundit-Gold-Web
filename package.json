@@ -1,0 +1,8 @@
+{
+  "name": "pundit-gold-field",
+  "private": true,
+  "scripts": {
+    "start": "node pundit-gold-field/serve.mjs",
+    "dev": "npm start"
+  }
+}

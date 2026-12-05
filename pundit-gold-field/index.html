@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#23291f">
+  <title>Pundit Gold Field</title>
+  <link rel="manifest" href="./field.webmanifest">
+  <link rel="stylesheet" href="./field.css?v=3">
+  <script type="module" src="./field.js?v=4"></script>
+</head>
+<body>
+  <header><strong>Pundit Gold Field</strong><span id="offline" role="status"></span><button id="reload" hidden>Reload to update</button></header>
+  <main>
+    <h1>Screen a pan sample</h1>
+    <p>Use a close-up photo in diffuse light. The scan flags visible areas to inspect. A photo cannot confirm gold or detect it beneath the surface.</p>
+    <div class="layout">
+      <section>
+        <h2>Sample photo</h2>
+        <div class="inputs">
+          <label>Take photo<input id="camera" type="file" accept="image/*" capture="environment"></label>
+          <label>Choose photo<input id="upload" type="file" accept="image/*"></label>
+        </div>
+        <div class="preview" hidden><canvas id="photo" aria-label="Sample photo"></canvas><canvas id="marks" aria-hidden="true"></canvas></div>
+        <p id="result" role="status">Take or choose a photo to begin.</p>
+        <label id="overlay-control" hidden><input id="overlay" type="checkbox" checked> Show highlights</label>
+      </section>
+      <div class="sidebar">
+        <section id="scan-stats" class="scan-stats" aria-labelledby="stats-title" hidden>
+          <h2 id="stats-title">Highlight stats</h2>
+          <dl>
+            <div><dt>Areas to inspect</dt><dd id="stat-count"></dd></div>
+            <div><dt>Photo coverage</dt><dd id="stat-coverage"></dd></div>
+            <div><dt>Largest area</dt><dd id="stat-largest"></dd></div>
+          </dl>
+          <p class="stats-note">Percentages show how much of the photo the matching pixels cover.</p>
+          <div class="gold-likelihood">
+            <h3>Probability of gold</h3>
+            <p>Cannot be estimated from this photo. Other minerals and reflections can produce similar highlights.</p>
+          </div>
+        </section>
+        <section>
+          <h2>Field log</h2>
+          <form>
+            <label for="name">Sample name</label><input id="name" maxlength="100" required>
+            <label for="notes">Notes</label><textarea id="notes" rows="3" maxlength="1000"></textarea>
+            <button id="save" disabled>Save sample</button>
+          </form>
+          <p id="log-status" role="status">Saved samples stay in this browser.</p>
+          <ul id="log"></ul>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
